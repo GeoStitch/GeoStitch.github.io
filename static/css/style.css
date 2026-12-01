@@ -152,7 +152,8 @@ p { margin: 0; }
 .method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 14px; background: var(--well); }
 .method { margin: 0; display: grid; gap: 6px; }
 .method span { font: 600 .86rem/1 var(--font-body); color: var(--text); text-align: center; }
-.method img { width: 100%; height: auto; aspect-ratio: 518 / 467; object-fit: contain; background: #fff; border-radius: 8px; }
+.method img { width: 100%; height: auto; aspect-ratio: 518 / 467; object-fit: contain; background: #000; border-radius: 8px; }
+.method:first-child img { background: #fff; }   /* the two inputs, stacked on white */
 .method.is-ours span { color: var(--fg); font-weight: 800; }
 .method.is-ours img { outline: 3px solid var(--mid); outline-offset: -1px; }
 @media (max-width: 640px) { .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
