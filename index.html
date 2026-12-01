@@ -1,1 +1,202 @@
-hello world
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GeoStitch: One Geometry to Stitch Them All</title>
+<meta name="description" content="GeoStitch stitches image pairs and videos in 3D: a feed-forward model corrects the cameras and depth of a 3D foundation model and renders the stitched frame through a Multi-Perspective Scene Canvas.">
+<meta property="og:title" content="GeoStitch: One Geometry to Stitch Them All">
+<meta property="og:description" content="Image and video stitching in 3D, with one feed-forward model.">
+<meta property="og:image" content="https://geostitch.github.io/static/images/teaser_bright.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%232f6fe4'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23f08a24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M8 24 16 8 24 24' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<!--page-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand grad-text" href="#top">GeoStitch</a>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#mpsc">Canvas</a></li>
+      <li><a href="#sgcf">Model</a></li>
+      <li><a href="#images">Images</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#cite">Citation</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="static/images/hero_poster.jpg" aria-hidden="true"><source src="static/videos/hero.mp4" type="video/mp4"></video>
+  <div class="wrap hero-in">
+    <h1>GeoStitch</h1>
+    <p class="sub">One Geometry to Stitch Them All</p>
+    <ul class="authors">
+      <li>Yihua Li<sup>1,2</sup></li><li>Mingyang Song<sup>1</sup></li><li>Yuanwen Yue<sup>1</sup></li>
+      <li>Hyojun Go<sup>1</sup></li><li>Konrad Schindler<sup>1</sup></li><li>Zixiang Zhao<sup>1,†</sup></li>
+    </ul>
+    <p class="affil"><span><sup>1</sup>ETH Zürich</span><span><sup>2</sup>University of Zürich</span></p>
+    <p class="affil small"><span><sup>†</sup>Corresponding author</span></p>
+    <span class="hero-rule" aria-hidden="true"></span>
+    <div class="actions">
+      <!-- When an address exists, replace the span by <a class="pill" href="...">icon Name</a>. -->
+      <span class="pill is-soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Paper<span class="soon">soon</span></span>
+      <span class="pill is-soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>arXiv<span class="soon">soon</span></span>
+      <span class="pill is-soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code<span class="soon">soon</span></span>
+      <a class="pill" href="#overview"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Video</a>
+      <a class="pill" href="#cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v6H5v-2a4 4 0 0 1 2-4zM15 7h4v6h-6v-2a4 4 0 0 1 2-4z"/></svg>BibTeX</a>
+    </div>
+  </div>
+  <a class="hero-down" href="#overview" aria-label="Scroll to the overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
+
+<section class="section" id="overview">
+  <div class="wrap stack">
+    <figure class="fig zoom rise">
+        <div class="media"><img src="static/images/teaser_bright.jpg" width="2400" height="925" alt="The stitched frame lifted to its 3D surface, with the two cameras, the canvas rays and insets of the inputs, the stitched frame, its depth and the center weight."></div>
+      </figure>
+    <figure class="fig rise">
+      <div class="media is-video"><video muted loop playsinline controls preload="metadata" poster="static/images/poster_mpsc.jpg" data-autoplay aria-label="How GeoStitch renders a stitched frame through the Multi-Perspective Scene Canvas">
+        <source src="static/videos/mpsc.mp4" type="video/mp4"></video></div>
+    </figure>
+    <div class="card card-pad abstract rise">
+      <h3>Abstract</h3>
+      <p>Image and video stitching methods align overlapping views with 2D warps. Because the displacement between two perspective views depends on the camera pose and the depth of every point, a 2D warp can align parallax only by bending the image, which leaves curved lines, broken structures and ghosting. We present GeoStitch, which stitches in 3D instead and renders the stitched frame from the scene itself. Since a single virtual viewpoint exposes background that neither camera observed, we render through a Multi-Perspective Scene Canvas (MPSC), in which every pixel has its own center of projection between the two cameras and shows only what they observed. The cameras and depth start from the priors of a 3D foundation model, whose residual errors make the two views disagree on the canvas, so the disagreement itself measures the errors without ground truth. Our Spatiotemporal Geometric Cascade Fixer (SGCF) is a feed-forward network that measures this disagreement and corrects the cameras and the depth from coarse to fine, each stage comparing the views rendered through the current geometry. For videos, temporal blocks gather the same evidence from neighboring frames at the same scene points, so one model stitches both image pairs and videos. GeoStitch achieves state-of-the-art results on both image and video stitching, surpassing the best prior methods by 3.73&nbsp;dB on UDIS-D and by an average of 4.01&nbsp;dB on StabStitch-D. Zero-shot evaluations on four datasets and on multi-camera videos with up to six views further demonstrate its impressive generalization ability.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="mpsc">
+  <div class="wrap stack">
+    <div class="section-title"><span class="kicker grad-text">Method · 1</span><h2>Multi-Perspective Scene Canvas</h2></div>
+
+    <div class="card viewer rise" id="viewer-view">
+      <div class="viewer-head"><h3>Move a single viewpoint between the cameras</h3>
+        <div class="tabs" role="group" aria-label="Rendering">
+          <button type="button" data-mode="single" aria-pressed="true">Single viewpoint</button>
+          <button type="button" data-mode="mpsc" aria-pressed="false">MPSC</button>
+        </div></div>
+      <div class="stage-frame"><img alt="The stitched frame rendered from the chosen viewpoint; red: seen by neither camera"><span class="tag l"></span><span class="tag r"></span></div>
+      <div class="demo-foot">
+        <label class="field" for="view-w"><span>camera A</span><input type="range" id="view-w" min="0" max="10" step="1" value="5" aria-label="Position of the viewpoint between camera A and camera B"><span>camera B</span></label>
+        <ul class="legend"><li><i style="background:#e61414"></i>seen by neither camera</li></ul>
+      </div>
+      <div class="thumbs" role="group" aria-label="Example"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sgcf">
+  <div class="wrap stack">
+    <div class="section-title"><span class="kicker grad-text">Method · 2</span><h2>Spatiotemporal Geometric Cascade Fixer</h2></div>
+    <figure class="fig zoom rise">
+        <div class="media"><img loading="lazy" src="static/images/pipeline.jpg" width="2400" height="684" alt="Overview: photographs and geometric priors, the canvas, five stages of the Consistency Encoder and Geometry Decoder, the Offset Head and the stitched frame."></div>
+      </figure>
+
+    <div class="card viewer rise" id="viewer-stages">
+      <div class="viewer-head"><h3>Measure on the canvas, correct in 3D</h3>
+        <div class="row"><div class="tabs" role="group" aria-label="View"><button type="button" data-view="s" aria-pressed="true">Overlay</button><button type="button" data-view="d" aria-pressed="false">Disagreement</button></div>
+        <button class="btn is-primary" type="button" id="stages-run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Run SGCF</button></div></div>
+      <div class="stage-frame"><img alt="The two photographs overlaid on the canvas"><span class="tag l"></span><span class="tag r"></span></div>
+      <div class="chips" role="group" aria-label="Step"><button type="button" data-k="0">Priors</button><button type="button" data-k="1">Stage 0 · 1/8</button><button type="button" data-k="2">Stage 1 · 1/8</button><button type="button" data-k="3">Stage 2 · 1/4</button><button type="button" data-k="4">Stage 3 · 1/2</button><button type="button" data-k="5">Stage 4 · 1</button><button type="button" data-k="6">Offset Head</button></div>
+      <div class="thumbs" role="group" aria-label="Example"></div>
+    </div>
+
+    <div class="card viewer rise" id="viewer-priors">
+      <div class="viewer-head"><h3>Rendered from the priors vs. GeoStitch</h3><span class="note">Drag to compare</span></div>
+      <div class="compare is-fixed">
+        <img class="after" alt="GeoStitch">
+        <div class="before"><img alt="Rendered from the priors"></div>
+        <span class="tag l">Priors · <b></b></span><span class="tag r">GeoStitch · <b></b></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the rendering from the priors with GeoStitch">
+      </div>
+      <div class="thumbs" role="group" aria-label="Example"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="images">
+  <div class="wrap stack">
+    <div class="section-title"><span class="kicker grad-text">Results</span><h2>Image stitching</h2></div>
+    <div class="card card-pad chart rise" id="chart-images">
+      <div class="chart-head"><p class="chart-title" id="chart-title"></p>
+        <div class="row"><div class="tabs" role="group" aria-label="Dataset" id="chart-datasets"></div><div class="tabs" role="group" aria-label="Metric" id="chart-metrics"></div></div></div>
+      <div class="bars" id="chart-bars"></div>
+      <div class="axis"><span></span><div class="axis-ticks" id="chart-axis"></div><span></span></div>
+    </div>
+    <div class="card viewer rise" id="viewer-udisd">
+      <div class="viewer-head"><h3>UDIS-D</h3><div class="thumbs is-inline" role="group" aria-label="Example"></div></div>
+      <div class="method-grid"></div>
+    </div>
+    <div class="card viewer rise" id="viewer-zeroshot">
+      <div class="viewer-head"><h3>Zero-shot</h3>
+        <div class="tabs" role="group" aria-label="Dataset">
+          <button type="button" data-set="ptis" aria-pressed="true">PTIS</button>
+          <button type="button" data-set="riswmr" aria-pressed="false">RISwMR</button>
+          <button type="button" data-set="classical" aria-pressed="false">Classical-147</button>
+          <button type="button" data-set="ivsd" aria-pressed="false">IVSD</button>
+        </div></div>
+      <div class="example-pair"></div>
+      <div class="carousel-nav pager"><button class="arrow" type="button" data-dir="-1" aria-label="Previous examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="count" aria-live="polite"></span><button class="arrow" type="button" data-dir="1" aria-label="Next examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="videos">
+  <div class="wrap stack">
+    <div class="section-title"><span class="kicker grad-text">Results</span><h2>Video stitching</h2></div>
+    <div class="card viewer rise" id="viewer-videos">
+      <div class="viewer-head"><h3>StabStitch-D and multi-camera videos</h3><div class="tabs" role="group" aria-label="Category"></div></div>
+      <div class="video-stage"><video muted loop playsinline controls preload="none" aria-label="Comparison video"></video></div>
+      <div class="thumbs is-video" role="group" aria-label="Video"></div>
+    </div>
+    <div class="card rise"><div class="table-scroll" id="table-video"></div></div>
+    <div class="carousel" id="car-videos" aria-roledescription="carousel" aria-label="Video stitching results">
+      <div class="carousel-track"><figure class="fig zoom">
+        <div class="media"><img loading="lazy" src="static/images/stablestitchd_qualitative.jpg" width="2400" height="1410" alt="Four StabStitch-D frames stitched by StabStitch, StabStitch++, MViS and GeoStitch, with enlarged regions."></div>
+      </figure><figure class="fig zoom">
+        <div class="media"><img loading="lazy" src="static/images/mmcd_qualitative.jpg" width="2400" height="715" alt="MMCD scenes with three to six cameras stitched by MViS and by GeoStitch, with enlarged regions."></div>
+      </figure></div>
+      <div class="carousel-nav"><button class="arrow" type="button" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots"></div><button class="arrow" type="button" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="cite">
+  <div class="wrap stack">
+    <div class="section-title"><h2>Citation</h2></div>
+    <div class="card card-pad bibtex rise">
+      <button class="btn" type="button" id="bib-copy">Copy</button>
+<pre id="bib-text">@article{li2026geostitch,
+  title   = {GeoStitch: One Geometry to Stitch Them All},
+  author  = {Li, Yihua and Song, Mingyang and Yue, Yuanwen and Go, Hyojun and
+             Schindler, Konrad and Zhao, Zixiang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap">GeoStitch: One Geometry to Stitch Them All · ETH Zürich · University of Zürich</div></footer>
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure"><div class="lightbox-inner"><img alt=""></div><button class="btn lightbox-close" type="button">Close</button></dialog>
+<!--/page-->
+<script src="static/js/data.js"></script>
+<script src="static/js/examples.js"></script>
+<script src="static/js/stages.js"></script>
+<script src="static/js/viewpoints.js"></script>
+<script src="static/js/videos.js"></script>
+<script src="static/js/site.js"></script>
+</body>
+</html>
