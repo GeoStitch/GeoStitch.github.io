@@ -6,5 +6,5 @@ window.GEOSTITCH_VIDEOS = [{"name": "Regular", "items": [["stabd", "00000107", "
 
 // The opening viewer's videos, from the ones above: StabStitch-D videos of the paper's figure, and MMCD scenes where MViS keeps
 // only part of the scene.
-window.GEOSTITCH_HIGHLIGHTS = {"video2": [["stabd", "0000037"], ["stabd", "00000168"], ["stabd", "S28"]],
-  "videoN": [["mmcd", "scene_101"], ["mmcd", "scene_25"], ["mmcd", "scene_4"], ["mmcd", "scene_51"]]};
+window.GEOSTITCH_HIGHLIGHTS = {"video2": [["stabd", "S28"], ["stabd", "0000037"], ["stabd", "00000168"]],
+  "videoN": [["mmcd", "scene_25"], ["mmcd", "scene_4"], ["mmcd", "scene_51"]]};
