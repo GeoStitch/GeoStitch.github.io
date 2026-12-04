@@ -76,12 +76,26 @@
       <div class="example-pair"></div>
       <div class="carousel-nav pager"><button class="arrow" type="button" data-dir="-1" aria-label="Previous examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="count" aria-live="polite"></span><button class="arrow" type="button" data-dir="1" aria-label="Next examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
+    <details class="more">
+      <summary><span class="more-open">Read more</span><span class="more-close">Hide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+      <div class="more-body">
+        <p><b>Two cameras:</b> test videos of StabStitch-D, compared with StabStitch, StabStitch++ and MViS. <b>Multi-camera:</b> MMCD scenes recorded by three to six handheld cameras, zero-shot. GeoStitch applies its two-view model to every overlapping pair and renders all cameras through one shared MPSC, while MViS optimizes each video at test time.</p>
+        <p><b>Images:</b> zero-shot results on four datasets that GeoStitch never saw in training: PTIS, RISwMR, Classical-147 and IVSD. Each example shows the two input photographs and the stitched frame.</p>
+      </div>
+    </details>
   </div>
 </section>
 
 <section class="section" id="overview">
   <div class="wrap stack">
     <div class="section-title"><h2>Overview</h2></div>
+    <details class="more">
+      <summary><span class="more-open">Read more</span><span class="more-close">Hide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+      <div class="more-body">
+        <p>GeoStitch casts image and video stitching as 3D scene inference. A 3D foundation model, DA3, predicts the cameras and the depth of both photographs as geometric priors; SGCF corrects them in a single feed-forward pass; and the stitched frame is rendered from the corrected scene through MPSC.</p>
+        <p>A 2D warp aligns parallax only by bending the image, which leaves curved lines, broken structures and ghosting. An update of a camera&rsquo;s pose, its focal length or the depth instead moves the image content only as multi-view geometry allows, so the scene keeps its structure and both views stay consistent with one geometry. An image pair is the one-frame case of the same video model.</p>
+      </div>
+    </details>
     <figure class="fig rise">
       <div class="media is-video"><video muted loop playsinline controls preload="metadata" poster="static/images/poster_mpsc.jpg" data-autoplay aria-label="How GeoStitch renders a stitched frame through the Multi-Perspective Scene Canvas">
         <source src="static/videos/mpsc.mp4" type="video/mp4"></video></div>
@@ -102,6 +116,13 @@
 <section class="section" id="mpsc">
   <div class="wrap stack">
     <div class="section-title"><h2>Multi-Perspective Scene Canvas</h2></div>
+    <details class="more">
+      <summary><span class="more-open">Read more</span><span class="more-close">Hide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+      <div class="more-body">
+        <p>A single virtual viewpoint is offset from at least one camera and exposes background that neither camera observed (red in the viewer below). In MPSC, all pixels share one viewing orientation, halfway between the two cameras, but each pixel has its own center of projection on the baseline between them, set by a center weight <i>w</i>.</p>
+        <p>Each camera&rsquo;s own region keeps that camera&rsquo;s center (<i>w</i>&nbsp;=&nbsp;0 for A, <i>w</i>&nbsp;=&nbsp;1 for B), where the canvas is a homography of the photograph: free of parallax and unaffected by depth errors. Only across the overlap, which both cameras observe, does the center slide from A to B, along a single direction, so straight structures along its iso-lines stay straight. Every pixel shows a surface point that a camera observed; where both did, the two views sample the same 3D point, so with exact geometry the overlap cannot ghost.</p>
+      </div>
+    </details>
     <figure class="fig zoom rise">
         <div class="media"><img src="static/images/teaser_bright.jpg" width="2400" height="925" alt="The stitched frame lifted to its 3D surface, with the two cameras, the canvas rays and insets of the inputs, the stitched frame, its depth and the center weight."></div>
       </figure>
@@ -125,6 +146,14 @@
 <section class="section" id="sgcf">
   <div class="wrap stack">
     <div class="section-title"><span class="kicker grad-text">Method</span><h2>Spatiotemporal Geometric Cascade Fixer</h2></div>
+    <details class="more">
+      <summary><span class="more-open">Read more</span><span class="more-close">Hide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+      <div class="more-body">
+        <p>The priors are close but not exact. Wherever they are wrong, the two photographs disagree on the canvas, so the disagreement is both what must be removed and what can be measured without ground truth.</p>
+        <p>SGCF corrects the cameras and the depth over five stages, from coarse to fine. At each stage, an encoder compares the two photographs rendered through the current geometry, aided by the frozen matches of RoMa v2, and answers where each canvas point should move. A decoder converts this answer into camera and depth steps through the closed-form motion of each unknown on the canvas: first the pose and the focal lengths, pooled over the whole canvas, then the depth of every grid cell. The next stage re-renders through the updated geometry and measures what remains. An Offset Head finally corrects, per pixel, what the geometry cannot express.</p>
+        <p>For videos, Temporal Coupling Blocks bring in what the neighboring frames hold at the same scene points, so one model stitches both image pairs and videos. Every part is trained by the same image error over the overlap, without ground-truth geometry; for videos, the consistency of consecutive outputs and their stability are added.</p>
+      </div>
+    </details>
     <figure class="fig zoom rise">
         <div class="media"><img loading="lazy" src="static/images/pipeline.jpg" width="2400" height="684" alt="Overview: photographs and geometric priors, the canvas, five stages of the Consistency Encoder and Geometry Decoder, the Offset Head and the stitched frame."></div>
       </figure>
@@ -154,6 +183,13 @@
 <section class="section" id="images">
   <div class="wrap stack">
     <div class="section-title"><span class="kicker grad-text">Results</span><h2>Image stitching</h2></div>
+    <details class="more">
+      <summary><span class="more-open">Read more</span><span class="more-close">Hide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+      <div class="more-body">
+        <p>GeoStitch is trained on the 10,440 image pairs of UDIS-D and fine-tuned together with 105 StabStitch-D training videos; GeoStitch (images only) is trained on images only. Classical-147 and IVSD are zero-shot. Following RopStitch and UniStitch, PSNR and SSIM are computed on the overlap of each method&rsquo;s output.</p>
+        <p>The margin over the strongest baseline grows from 3.73&nbsp;dB on UDIS-D to 4.32&nbsp;dB on Classical-147 and 6.59&nbsp;dB on IVSD.</p>
+      </div>
+    </details>
     <div class="card rise"><div class="table-scroll" id="table-images"></div></div>
     <div class="card viewer rise" id="viewer-udisd">
       <div class="viewer-head"><h3>UDIS-D</h3></div>
@@ -166,6 +202,13 @@
 <section class="section" id="videos">
   <div class="wrap stack">
     <div class="section-title"><span class="kicker grad-text">Results</span><h2>Video stitching</h2></div>
+    <details class="more">
+      <summary><span class="more-open">Read more</span><span class="more-close">Hide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+      <div class="more-body">
+        <p>StabStitch-D has 20 test video pairs in four categories; Stab. is the trajectory-based stability score. LPC and UDIS++ stitch frame by frame, StabStitch and StabStitch++ smooth their warps online, and MViS optimizes each video at test time. GeoStitch has the highest PSNR and SSIM in all four categories, 2.95 to 5.01&nbsp;dB above the strongest baseline, with stability within 0.015 of the most stable method on Regular, Low-Light and Fast-Moving; on Low-Texture, the video baselines are more stable.</p>
+        <p><b>Multi-camera:</b> 53 MMCD scenes recorded by three to six handheld cameras, zero-shot. The same two-view model is applied to every overlapping pair, and all cameras are rendered through one shared MPSC.</p>
+      </div>
+    </details>
     <div class="card viewer rise" id="viewer-videos">
       <div class="viewer-head"><h3>StabStitch-D and multi-camera videos</h3><div class="tabs" role="group" aria-label="Category"></div></div>
       <div class="video-stage"><video muted loop playsinline controls preload="none" aria-label="Comparison video"></video></div>

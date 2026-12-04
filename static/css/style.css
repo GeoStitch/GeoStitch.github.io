@@ -266,6 +266,20 @@ p { margin: 0; }
 .stat .num { font: 800 clamp(2rem, 4.4vw, 2.7rem)/1 var(--font-display); }
 .stat .lbl { margin-top: 8px; font-size: .9rem; color: var(--muted); }
 
+/* read more: a section's explanation, folded */
+.more { justify-self: center; width: 100%; max-width: 880px; }
+.more > summary { list-style: none; display: flex; align-items: center; gap: 8px; width: max-content; margin: 0 auto; padding: 8px 16px;
+  border: 1.5px solid var(--fg); border-radius: 999px; background: var(--card); color: var(--fg);
+  font: 700 .74rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary:hover { background: var(--well); }
+.more > summary svg { width: 14px; height: 14px; transition: transform .2s; }
+.more[open] > summary svg { transform: rotate(180deg); }
+.more[open] .more-open, .more:not([open]) .more-close { display: none; }
+.more-body { margin-top: 14px; padding: 18px 24px; border-radius: 14px; background: var(--well); color: var(--text); font-size: .98rem; line-height: 1.7; }
+.more-body p + p { margin-top: .75em; }
+.more-body b { color: var(--fg); }
+
 /* tables, as in the paper: three rules (booktabs), a short rule under each column group, no vertical lines;
    best in bold, second underlined */
 .table-scroll { overflow-x: auto; padding: 22px 26px; }
