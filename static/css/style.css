@@ -266,23 +266,26 @@ p { margin: 0; }
 .stat .num { font: 800 clamp(2rem, 4.4vw, 2.7rem)/1 var(--font-display); }
 .stat .lbl { margin-top: 8px; font-size: .9rem; color: var(--muted); }
 
-/* tables */
-.table-scroll { overflow-x: auto; }
-table.tbl { border-collapse: collapse; width: 100%; min-width: 860px; font-size: .9rem; font-variant-numeric: tabular-nums; }
-.tbl th, .tbl td { padding: 10px; text-align: center; white-space: nowrap; }
-.tbl th:first-child, .tbl td:first-child { text-align: left; padding-left: 18px; }
-.tbl thead th { color: var(--fg); font-weight: 700; border-bottom: 1px solid var(--line); }
-.tbl thead tr:first-child th { border-bottom: 0; padding-bottom: 2px; }
-.tbl thead tr:last-child th { color: var(--muted); font: 600 .74rem/1 var(--font-mono); }
-.tbl tbody td { font-family: var(--font-mono); font-size: .84rem; border-top: 1px solid var(--line); color: var(--text); }
-.tbl tbody td:first-child { font-family: var(--font-body); font-size: .9rem; color: var(--fg); }
-.tbl td.best { color: var(--a); font-weight: 700; }
-.tbl td.second { text-decoration: underline; text-underline-offset: .22em; }
-.tbl tr.is-ours td { background: #f3f0ff; }
+/* tables, as in the paper: three rules (booktabs), a short rule under each column group, no vertical lines;
+   best in bold, second underlined */
+.table-scroll { overflow-x: auto; padding: 22px 26px; }
+table.tbl { border-collapse: collapse; width: 100%; min-width: 820px; font: 400 .93rem/1.35 var(--font-body); color: var(--fg);
+  font-variant-numeric: tabular-nums lining-nums; border-top: 1.6px solid var(--fg); border-bottom: 1.6px solid var(--fg); }
+.tbl th, .tbl td { padding: 6px 10px; text-align: center; white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; padding-left: 4px; }
+.tbl .gl { padding-left: 20px; }
+.tbl thead th { font-weight: 600; }
+.tbl thead tr:first-child th { padding-top: 10px; }
+.tbl thead tr:first-child th.gl { background: linear-gradient(var(--fg), var(--fg)) right 6px bottom / calc(100% - 26px) 1px no-repeat; }
+.tbl thead tr:last-child th { font-weight: 400; color: var(--text); padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
+.tbl tbody tr:first-child td { padding-top: 10px; }
+.tbl tbody tr:last-child td { padding-bottom: 10px; }
+.tbl tr.grp td { font-style: italic; color: var(--muted); }
+.tbl tbody tr.grp:not(:first-child) td, .tbl tr:not(.is-ours) + tr.is-ours td { border-top: 1px solid var(--fg); padding-top: 8px; }
+.tbl td.best { font-weight: 700; }
+.tbl td.second { text-decoration: underline; text-underline-offset: .2em; }
 .tbl tr.is-ours td:first-child { font-weight: 700; }
-.tbl .gl { border-left: 1px solid var(--line); }
-.tbl tr.grp td { font: 600 .74rem/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--well); padding-block: 7px; }
-.tbl .zs { display: block; margin-top: 3px; font: 500 .72rem/1 var(--font-body); color: var(--muted); }
+.tbl .zs { display: block; font: italic 400 .78rem/1.2 var(--font-body); color: var(--muted); }
 
 /* citation, footer, lightbox */
 .bibtex { position: relative; }
