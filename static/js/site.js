@@ -36,6 +36,7 @@
     return paint;
   }
   const whenVisible = (el, cb) => new IntersectionObserver((es) => cb(es[0].isIntersecting), { threshold: 0.15 }).observe(el);
+  const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
 
   function cameraIcon(ctx, x, y, s, fill, stroke, angle, dash) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(-(angle || 0) * Math.PI / 180);
@@ -181,26 +182,33 @@
   })();
 
   // ---- zero-shot: one dataset at a time, two examples per page ----------------------------------------------------------
-  (function zeroshot() {
-    const v = $("#viewer-zeroshot"), ex = window.GEOSTITCH_EXAMPLES; if (!v || !ex) return;
+  (function highlights() {                                 // videos (one per page) and zero-shot pictures (two per page) in one frame
+    const v = $("#viewer-highlights"), ex = window.GEOSTITCH_EXAMPLES, HL = window.GEOSTITCH_HIGHLIGHTS || {}; if (!v || !ex) return;
     const box = $(".example-pair", v), count = $(".count", v), base = "static/images/ex/", PER = 2;
-    let set = "ptis", page = 0;
-    const pages = () => Math.ceil(ex.zeroshot[set].length / PER);
+    const vid = document.createElement("video");
+    vid.muted = true; vid.loop = true; vid.playsInline = true; vid.controls = true; vid.preload = "none"; vid.setAttribute("aria-label", "Comparison video");
+    let set = $("[data-set][aria-pressed='true']", v).dataset.set, page = 0, seen = false;
+    const pages = () => HL[set] ? HL[set].length : Math.ceil(ex.zeroshot[set].length / PER);
     function show() {
-      const items = ex.zeroshot[set].slice(page * PER, page * PER + PER);
-      box.innerHTML = "";
+      vid.pause(); box.innerHTML = ""; box.classList.toggle("is-video", !!HL[set]);
+      const items = HL[set] ? [] : ex.zeroshot[set].slice(page * PER, page * PER + PER);
       for (let k = 0; k < PER; k++) {                      // always two slots of one size, so the frame never changes height
         const slot = document.createElement("div"), it = items[k]; slot.className = "slot";
         if (it) { const im = document.createElement("img"); im.src = base + it.src; im.width = it.w; im.height = it.h; im.alt = "Inputs and GeoStitch result, example " + (page * PER + k + 1); slot.appendChild(im); }
         box.appendChild(slot);
       }
+      if (HL[set]) {                                       // the video lies over both slots
+        const it = HL[set][page];
+        vid.poster = "static/images/vthumbs/" + it[0] + "_" + it[1] + ".jpg"; vid.src = "static/videos/" + it[0] + "/" + it[1] + ".mp4";
+        box.appendChild(vid); if (seen && !reduced) play(vid);
+      } else ex.zeroshot[set].slice((page + 1) * PER, (page + 2) * PER).forEach((it) => { const i = new Image(); i.src = base + it.src; });
       count.textContent = (page + 1) + " / " + pages();
-      ex.zeroshot[set].slice((page + 1) * PER, (page + 2) * PER).forEach((it) => { const i = new Image(); i.src = base + it.src; });
     }
     $$("[data-set]", v).forEach((bt) => bt.addEventListener("click", () => {
       set = bt.dataset.set; page = 0; $$("[data-set]", v).forEach((o) => o.setAttribute("aria-pressed", String(o === bt))); show();
     }));
     $$(".arrow", v).forEach((bt) => bt.addEventListener("click", () => { page = (page + Number(bt.dataset.dir) + pages()) % pages(); show(); }));
+    whenVisible(v, (on) => { seen = on; if (on && HL[set] && !reduced) play(vid); else vid.pause(); });
     show();
   })();
 
@@ -250,7 +258,6 @@
   })();
 
   // ---- videos: tabs; play while in view -----------------------------------------------------------------------------------
-  const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   $$("video[data-autoplay]").forEach((v) => whenVisible(v, (on) => { if (on && !reduced && !v.closest("[hidden]")) play(v); else v.pause(); }));
   (function videoViewer() {                                             // one frame; a category's videos picked by thumbnail
     const v = $("#viewer-videos"), D = window.GEOSTITCH_VIDEOS; if (!v || !D) return;

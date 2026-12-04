@@ -157,7 +157,9 @@ p { margin: 0; }
 .method.is-ours span { color: var(--fg); font-weight: 800; }
 .method.is-ours img { outline: 3px solid var(--mid); outline-offset: -1px; }
 @media (max-width: 640px) { .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.example-pair { display: grid; gap: 12px; padding: 14px; background: #0b0f19; }
+.example-pair { display: grid; gap: 12px; padding: 14px; background: #0b0f19; position: relative; }
+.example-pair.is-video { background: #000; }
+.example-pair > video { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; background: #000; }
 .example-pair .slot { aspect-ratio: 2.75 / 1; display: grid; place-items: center; overflow: hidden; }
 .example-pair .slot img { width: 100%; height: 100%; object-fit: contain; }
 .pager { padding: 12px; }
