@@ -1,4 +1,4 @@
-/* GeoStitch project page: theme, the two schematic demos, comparisons, the results chart and table. No dependencies. */
+/* GeoStitch project page: theme, the viewers and the two results tables. No dependencies. */
 (function () {
   "use strict";
   const root = document.documentElement;
@@ -231,49 +231,27 @@
     show();
   })();
 
-  // ---- Table 1 as a chart: bars to scale from zero -----------------------------------------------------------------------
-  (function chart() {
-    const data = window.GEOSTITCH && window.GEOSTITCH.images, host = $("#chart-bars"); if (!data || !host) return;
-    const AXIS = { PSNR: { max: 40, ticks: [0, 10, 20, 30, 40], unit: "dB", digits: 2 }, SSIM: { max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], unit: "", digits: 3 } };
-    let ds = 0, metric = 0;
-    const seg = (el, names, get, set) => names.forEach((name, i) => {
-      const bt = document.createElement("button"); bt.type = "button"; bt.textContent = name; bt.setAttribute("aria-pressed", String(i === get()));
-      bt.addEventListener("click", () => { set(i); $$("button", el).forEach((o, j) => o.setAttribute("aria-pressed", String(j === i))); draw(); });
-      el.appendChild(bt);
-    });
-    seg($("#chart-datasets"), data.datasets.map((d) => d.name), () => ds, (i) => { ds = i; });
-    seg($("#chart-metrics"), data.metrics, () => metric, (i) => { metric = i; });
-    function draw() {
-      const m = data.metrics[metric], ax = AXIS[m], d = data.datasets[ds];
-      const rows = data.rows.map((r) => ({ name: r.method.replace("GeoStitch† (Ours)", "GeoStitch (images only)"), ours: r.ours, v: parseFloat(r.cells[2 * ds + metric][0]) })).sort((p, q) => q.v - p.v);
-      $("#chart-title").innerHTML = m + (ax.unit ? " (" + ax.unit + ")" : "") + " on " + d.name + (d.zero ? " <span>· zero-shot</span>" : "") + " <span>· higher is better</span>";
-      host.innerHTML = "";
-      rows.forEach((r) => {
-        const row = document.createElement("div"); row.className = "bar" + (r.ours ? " is-ours" : "");
-        row.innerHTML = '<span class="bar-name"></span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val"></span>';
-        $(".bar-name", row).textContent = r.name.replace(" (Ours)", ""); $(".bar-val", row).textContent = r.v.toFixed(ax.digits);
-        host.appendChild(row);
-        const fill = $(".bar-fill", row), wd = clamp(100 * r.v / ax.max, 0, 100) + "%";
-        if (reduced) fill.style.width = wd; else requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = wd; }));
-      });
-      $("#chart-axis").innerHTML = ax.ticks.map((t) => '<span style="left:' + 100 * t / ax.max + '%">' + t + "</span>").join("");
-    }
-    draw();
-  })();
-
-  // ---- Table 2 ------------------------------------------------------------------------------------------------------------
-  (function videoTable() {
-    const data = window.GEOSTITCH && window.GEOSTITCH.video, host = $("#table-video"); if (!data || !host) return;
+  // ---- Tables 1 and 2 -----------------------------------------------------------------------------------------------------
+  (function tables() {
+    const G = window.GEOSTITCH || {};
     const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-    let html = '<table class="tbl"><thead><tr><th></th>' + data.categories.map((c) => '<th class="gl" colspan="3">' + esc(c) + "</th>").join("") + "</tr><tr><th>Method</th>";
-    data.categories.forEach(() => data.metrics.forEach((m, i) => { html += "<th" + (i ? "" : ' class="gl"') + ">" + esc(m) + " ↑</th>"; }));
-    html += "</tr></thead><tbody>";
-    data.rows.forEach((r) => {
-      html += "<tr" + (r.ours ? ' class="is-ours"' : "") + "><td>" + esc(r.method.replace(" (Ours)", "")) + "</td>";
-      r.cells.forEach((c, i) => { const cls = [c[1], i % 3 ? "" : "gl"].filter(Boolean).join(" "); html += "<td" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(c[0] === "--" ? "–" : c[0]) + "</td>"; });
-      html += "</tr>";
-    });
-    host.innerHTML = html + "</tbody></table>";
+    function table(host, heads, metrics, rows) {           // heads (HTML) each span the metrics; a row's group, when it changes, gets a line
+      const n = metrics.length;
+      let html = '<table class="tbl"><thead><tr><th></th>' + heads.map((h) => '<th class="gl" colspan="' + n + '">' + h + "</th>").join("") + "</tr><tr><th>Method</th>";
+      heads.forEach(() => metrics.forEach((m, i) => { html += "<th" + (i ? "" : ' class="gl"') + ">" + esc(m) + " ↑</th>"; }));
+      html += "</tr></thead><tbody>";
+      let group = "";
+      rows.forEach((r) => {
+        if (r.group && r.group !== group) { group = r.group; html += '<tr class="grp"><td colspan="' + (1 + heads.length * n) + '">' + esc(group) + "</td></tr>"; }
+        html += "<tr" + (r.ours ? ' class="is-ours"' : "") + "><td>" + esc(r.method.replace("GeoStitch† (Ours)", "GeoStitch (images only)").replace(" (Ours)", "")) + "</td>";
+        r.cells.forEach((c, i) => { const cls = [c[1], i % n ? "" : "gl"].filter(Boolean).join(" "); html += "<td" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(c[0] === "--" ? "–" : c[0]) + "</td>"; });
+        html += "</tr>";
+      });
+      host.innerHTML = html + "</tbody></table>";
+    }
+    const ti = $("#table-images"), tv = $("#table-video");
+    if (G.images && ti) table(ti, G.images.datasets.map((d) => esc(d.name) + (d.zero ? ' <span class="zs">zero-shot</span>' : "")), G.images.metrics, G.images.rows);
+    if (G.video && tv) table(tv, G.video.categories.map(esc), G.video.metrics, G.video.rows);
   })();
 
   // ---- videos: tabs; play while in view -----------------------------------------------------------------------------------
