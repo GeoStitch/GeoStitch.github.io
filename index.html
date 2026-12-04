@@ -209,14 +209,16 @@
         <p><b>Multi-camera:</b> 53 MMCD scenes recorded by three to six handheld cameras, zero-shot. The same two-view model is applied to every overlapping pair, and all cameras are rendered through one shared MPSC.</p>
       </div>
     </details>
-    <div class="card viewer rise" id="viewer-videos">
-      <div class="viewer-head"><h3>StabStitch-D and multi-camera videos</h3><div class="tabs" role="group" aria-label="Category"></div></div>
+    <div class="card viewer rise" id="viewer-videos" data-kind="stabd">
+      <div class="viewer-head"><h3>Two cameras · StabStitch-D</h3><div class="tabs" role="group" aria-label="Category"></div></div>
       <div class="video-stage"><video muted loop playsinline controls preload="none" aria-label="Comparison video"></video></div>
       <div class="thumbs is-video" role="group" aria-label="Video"></div>
     </div>
-    <figure class="fig zoom rise">
-        <div class="media"><img loading="lazy" src="static/images/mmcd_qualitative.jpg" width="2400" height="715" alt="MMCD scenes with three to six cameras stitched by MViS and by GeoStitch, with enlarged regions."></div>
-      </figure>
+    <div class="card viewer rise" id="viewer-mmcd" data-kind="mmcd">
+      <div class="viewer-head"><h3>Multi-camera · MMCD</h3></div>
+      <div class="video-stage"><video muted loop playsinline controls preload="none" aria-label="Comparison video"></video></div>
+      <div class="thumbs is-video" role="group" aria-label="Video"></div>
+    </div>
     <div class="card rise"><div class="table-scroll" id="table-video"></div></div>
   </div>
 </section>

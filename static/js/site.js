@@ -256,8 +256,7 @@
 
   // ---- videos: tabs; play while in view -----------------------------------------------------------------------------------
   $$("video[data-autoplay]").forEach((v) => whenVisible(v, (on) => { if (on && !reduced && !v.closest("[hidden]")) play(v); else v.pause(); }));
-  (function videoViewer() {                                             // one frame; a category's videos picked by thumbnail
-    const v = $("#viewer-videos"), D = window.GEOSTITCH_VIDEOS; if (!v || !D) return;
+  function videoViewer(v, D) {                                          // one frame; a category's videos picked by thumbnail
     const vid = $("video", v), tabs = $(".tabs", v), thumbs = $(".thumbs", v);
     let cat = 0, seen = false;
     function pick(i) {
@@ -267,7 +266,7 @@
       if (seen && !reduced) play(vid);
     }
     function show(c) {
-      cat = c; $$("button", tabs).forEach((b, k) => b.setAttribute("aria-pressed", String(k === c)));
+      cat = c; if (tabs) $$("button", tabs).forEach((b, k) => b.setAttribute("aria-pressed", String(k === c)));
       thumbs.innerHTML = "";
       D[c].items.forEach((it, i) => {
         const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", D[c].name + " " + (it[2] || it[1]));
@@ -278,10 +277,12 @@
       });
       pick(0);
     }
-    D.forEach((d, c) => { const b = document.createElement("button"); b.type = "button"; b.textContent = d.name; b.addEventListener("click", () => show(c)); tabs.appendChild(b); });
+    if (tabs) D.forEach((d, c) => { const b = document.createElement("button"); b.type = "button"; b.textContent = d.name; b.addEventListener("click", () => show(c)); tabs.appendChild(b); });
     whenVisible(vid, (on) => { seen = on; if (on && !reduced) play(vid); else vid.pause(); });
     show(0);
-  })();
+  }
+  if (window.GEOSTITCH_VIDEOS)                                           // two cameras (StabStitch-D) and multi-camera (MMCD) in their own frames
+    $$(".viewer[data-kind]").forEach((v) => videoViewer(v, window.GEOSTITCH_VIDEOS.filter((d) => d.items[0][0] === v.dataset.kind)));
 
   // ---- gallery tabs ---------------------------------------------------------------------------------------------------------
   $$("#gallery-tabs button").forEach((bt) => bt.addEventListener("click", () => {
