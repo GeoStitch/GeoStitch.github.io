@@ -24,8 +24,9 @@
     <a class="brand grad-text" href="#top">GeoStitch</a>
     <ul class="nav-links">
       <li><a href="#overview">Overview</a></li>
-      <li><a href="#mpsc">Canvas</a></li>
-      <li><a href="#sgcf">Model</a></li>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#mpsc">MPSC</a></li>
+      <li><a href="#sgcf">Method</a></li>
       <li><a href="#images">Images</a></li>
       <li><a href="#videos">Videos</a></li>
       <li><a href="#cite">Citation</a></li>
@@ -60,6 +61,7 @@
 
 <section class="section" id="overview">
   <div class="wrap stack">
+    <div class="section-title"><h2>Overview</h2></div>
     <figure class="fig zoom rise">
         <div class="media"><img src="static/images/teaser_bright.jpg" width="2400" height="925" alt="The stitched frame lifted to its 3D surface, with the two cameras, the canvas rays and insets of the inputs, the stitched frame, its depth and the center weight."></div>
       </figure>
@@ -67,8 +69,13 @@
       <div class="media is-video"><video muted loop playsinline controls preload="metadata" poster="static/images/poster_mpsc.jpg" data-autoplay aria-label="How GeoStitch renders a stitched frame through the Multi-Perspective Scene Canvas">
         <source src="static/videos/mpsc.mp4" type="video/mp4"></video></div>
     </figure>
+  </div>
+</section>
+
+<section class="section" id="abstract">
+  <div class="wrap stack">
+    <div class="section-title"><h2>Abstract</h2></div>
     <div class="card card-pad abstract rise">
-      <h3>Abstract</h3>
       <p>Image and video stitching methods align overlapping views with 2D warps. Because the displacement between two perspective views depends on the camera pose and the depth of every point, a 2D warp can align parallax only by bending the image, which leaves curved lines, broken structures and ghosting. We present GeoStitch, which stitches in 3D instead and renders the stitched frame from the scene itself. Since a single virtual viewpoint exposes background that neither camera observed, we render through a Multi-Perspective Scene Canvas (MPSC), in which every pixel has its own center of projection between the two cameras and shows only what they observed. The cameras and depth start from the priors of a 3D foundation model, whose residual errors make the two views disagree on the canvas, so the disagreement itself measures the errors without ground truth. Our Spatiotemporal Geometric Cascade Fixer (SGCF) is a feed-forward network that measures this disagreement and corrects the cameras and the depth from coarse to fine, each stage comparing the views rendered through the current geometry. For videos, temporal blocks gather the same evidence from neighboring frames at the same scene points, so one model stitches both image pairs and videos. GeoStitch achieves state-of-the-art results on both image and video stitching, surpassing the best prior methods by 3.73&nbsp;dB on UDIS-D and by an average of 4.01&nbsp;dB on StabStitch-D. Zero-shot evaluations on four datasets and on multi-camera videos with up to six views further demonstrate its impressive generalization ability.</p>
     </div>
   </div>
@@ -77,7 +84,7 @@
 
 <section class="section" id="mpsc">
   <div class="wrap stack">
-    <div class="section-title"><span class="kicker grad-text">Method · 1</span><h2>Multi-Perspective Scene Canvas</h2></div>
+    <div class="section-title"><h2>Multi-Perspective Scene Canvas</h2></div>
 
     <div class="card viewer rise" id="viewer-view">
       <div class="viewer-head"><h3>Move a single viewpoint between the cameras</h3>
@@ -97,7 +104,7 @@
 
 <section class="section" id="sgcf">
   <div class="wrap stack">
-    <div class="section-title"><span class="kicker grad-text">Method · 2</span><h2>Spatiotemporal Geometric Cascade Fixer</h2></div>
+    <div class="section-title"><span class="kicker grad-text">Method</span><h2>Spatiotemporal Geometric Cascade Fixer</h2></div>
     <figure class="fig zoom rise">
         <div class="media"><img loading="lazy" src="static/images/pipeline.jpg" width="2400" height="684" alt="Overview: photographs and geometric priors, the canvas, five stages of the Consistency Encoder and Geometry Decoder, the Offset Head and the stitched frame."></div>
       </figure>
