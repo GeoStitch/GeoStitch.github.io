@@ -76,26 +76,12 @@
       <div class="example-pair"></div>
       <div class="carousel-nav pager"><button class="arrow" type="button" data-dir="-1" aria-label="Previous examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="count" aria-live="polite"></span><button class="arrow" type="button" data-dir="1" aria-label="Next examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
-    <details class="more">
-      <summary><span class="more-open">Read more</span><span class="more-close">Hide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
-      <div class="more-body">
-        <p><b>Two cameras:</b> test videos of StabStitch-D, compared with StabStitch, StabStitch++ and MViS. <b>Multi-camera:</b> MMCD scenes recorded by three to six handheld cameras, zero-shot. GeoStitch applies its two-view model to every overlapping pair and renders all cameras through one shared MPSC, while MViS optimizes each video at test time.</p>
-        <p><b>Images:</b> zero-shot results on four datasets that GeoStitch never saw in training: PTIS, RISwMR, Classical-147 and IVSD. Each example shows the two input photographs and the stitched frame.</p>
-      </div>
-    </details>
   </div>
 </section>
 
 <section class="section" id="overview">
   <div class="wrap stack">
     <div class="section-title"><h2>Overview</h2></div>
-    <details class="more">
-      <summary><span class="more-open">Read more</span><span class="more-close">Hide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
-      <div class="more-body">
-        <p>GeoStitch casts image and video stitching as 3D scene inference. A 3D foundation model, DA3, predicts the cameras and the depth of both photographs as geometric priors; SGCF corrects them in a single feed-forward pass; and the stitched frame is rendered from the corrected scene through MPSC.</p>
-        <p>A 2D warp aligns parallax only by bending the image, which leaves curved lines, broken structures and ghosting. An update of a camera&rsquo;s pose, its focal length or the depth instead moves the image content only as multi-view geometry allows, so the scene keeps its structure and both views stay consistent with one geometry. An image pair is the one-frame case of the same video model.</p>
-      </div>
-    </details>
     <figure class="fig rise">
       <div class="media is-video"><video muted loop playsinline controls preload="metadata" poster="static/images/poster_mpsc.jpg" data-autoplay aria-label="How GeoStitch renders a stitched frame through the Multi-Perspective Scene Canvas">
         <source src="static/videos/mpsc.mp4" type="video/mp4"></video></div>
