@@ -284,6 +284,7 @@ table.tbl { border-collapse: collapse; width: 100%; min-width: 820px; font: 400 
 .tbl tbody tr.grp:not(:first-child) td, .tbl tr:not(.is-ours) + tr.is-ours td { border-top: 1px solid var(--fg); padding-top: 8px; }
 .tbl td.best { font-weight: 700; }
 .tbl td.second { text-decoration: underline; text-underline-offset: .2em; }
+.tbl tr.is-ours td { background: #eaf0fc; }
 .tbl tr.is-ours td:first-child { font-weight: 700; }
 .tbl .zs { display: block; font: italic 400 .78rem/1.2 var(--font-body); color: var(--muted); }
 
