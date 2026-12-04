@@ -23,6 +23,7 @@
   <div class="wrap nav-row">
     <a class="brand grad-text" href="#top">GeoStitch</a>
     <ul class="nav-links">
+      <li><a href="#zeroshot">Zero-shot</a></li>
       <li><a href="#overview">Overview</a></li>
       <li><a href="#abstract">Abstract</a></li>
       <li><a href="#mpsc">MPSC</a></li>
@@ -57,6 +58,23 @@
     </div>
   </div>
   <a class="hero-down" href="#overview" aria-label="Scroll to the overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
+
+<section class="section" id="zeroshot">
+  <div class="wrap stack">
+    <div class="section-title"><h2>Zero-shot stitching</h2></div>
+    <div class="card viewer rise" id="viewer-zeroshot">
+      <div class="viewer-head" style="justify-content:center">
+        <div class="tabs" role="group" aria-label="Dataset">
+          <button type="button" data-set="ptis" aria-pressed="true">PTIS</button>
+          <button type="button" data-set="riswmr" aria-pressed="false">RISwMR</button>
+          <button type="button" data-set="classical" aria-pressed="false">Classical-147</button>
+          <button type="button" data-set="ivsd" aria-pressed="false">IVSD</button>
+        </div></div>
+      <div class="example-pair"></div>
+      <div class="carousel-nav pager"><button class="arrow" type="button" data-dir="-1" aria-label="Previous examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="count" aria-live="polite"></span><button class="arrow" type="button" data-dir="1" aria-label="Next examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="overview">
@@ -144,17 +162,6 @@
       <div class="viewer-head"><h3>UDIS-D</h3></div>
       <div class="method-grid"></div>
       <div class="thumbs" role="group" aria-label="Example"></div>
-    </div>
-    <div class="card viewer rise" id="viewer-zeroshot">
-      <div class="viewer-head"><h3>Zero-shot</h3>
-        <div class="tabs" role="group" aria-label="Dataset">
-          <button type="button" data-set="ptis" aria-pressed="true">PTIS</button>
-          <button type="button" data-set="riswmr" aria-pressed="false">RISwMR</button>
-          <button type="button" data-set="classical" aria-pressed="false">Classical-147</button>
-          <button type="button" data-set="ivsd" aria-pressed="false">IVSD</button>
-        </div></div>
-      <div class="example-pair"></div>
-      <div class="carousel-nav pager"><button class="arrow" type="button" data-dir="-1" aria-label="Previous examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="count" aria-live="polite"></span><button class="arrow" type="button" data-dir="1" aria-label="Next examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </div>
 </section>
