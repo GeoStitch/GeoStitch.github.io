@@ -163,9 +163,10 @@ p { margin: 0; }
 @media (max-width: 640px) { .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .example-pair { display: grid; gap: 12px; padding: 14px; background: #0b0f19; position: relative; }
 .example-pair.is-video { background: #000; }
-.example-pair > video { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; background: #000; }
-.example-pair .slot { aspect-ratio: 2.75 / 1; display: grid; place-items: center; overflow: hidden; }
-.example-pair .slot img { width: 100%; height: 100%; object-fit: contain; }
+.example-pair > video, .example-pair > img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; }
+.example-pair > video { background: #000; }
+.example-pair .slot { aspect-ratio: 2.75 / 1; position: relative; overflow: hidden; }
+.example-pair .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .pager { padding: 12px; }
 .pager .count { font: 600 .9rem/1 var(--font-mono); color: var(--text); min-width: 5.5em; text-align: center; font-variant-numeric: tabular-nums; }
 

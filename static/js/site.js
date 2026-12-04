@@ -185,23 +185,42 @@
   (function highlights() {                                 // videos (one per page) and zero-shot pictures (two per page) in one frame
     const v = $("#viewer-highlights"), ex = window.GEOSTITCH_EXAMPLES, HL = window.GEOSTITCH_HIGHLIGHTS || {}; if (!v || !ex) return;
     const box = $(".example-pair", v), count = $(".count", v), base = "static/images/ex/", PER = 2;
+    // A slot is 2.75 : 1; a picture narrower than 2 : 1 would fill less than three quarters of its width (the airplane in PTIS,
+    // 1.98, and the taller ones), so it gets the whole frame to itself.
+    const ALONE = 2, paged = {};
+    const tall = (it) => it.w / it.h < ALONE;
+    function pagesOf(list) {                               // in order; a wide picture waits on its page for the next wide one
+      const out = []; let wait = -1;
+      list.forEach((it, i) => {
+        if (tall(it)) out.push([i]);
+        else if (wait < 0) { wait = out.length; out.push([i]); }
+        else { out[wait].push(i); wait = -1; }
+      });
+      return out;
+    }
+    const pagesIn = (s) => paged[s] || (paged[s] = pagesOf(ex.zeroshot[s]));
     const vid = document.createElement("video");
     vid.muted = true; vid.loop = true; vid.playsInline = true; vid.controls = true; vid.preload = "none"; vid.setAttribute("aria-label", "Comparison video");
     let set = $("[data-set][aria-pressed='true']", v).dataset.set, page = 0, seen = false;
-    const pages = () => HL[set] ? HL[set].length : Math.ceil(ex.zeroshot[set].length / PER);
+    const pages = () => HL[set] ? HL[set].length : pagesIn(set).length;
+    function picture(i) {
+      const it = ex.zeroshot[set][i], im = document.createElement("img");
+      im.src = base + it.src; im.width = it.w; im.height = it.h; im.alt = "Inputs and GeoStitch result, example " + (i + 1); return im;
+    }
     function show() {
       vid.pause(); box.innerHTML = ""; box.classList.toggle("is-video", !!HL[set]);
-      const items = HL[set] ? [] : ex.zeroshot[set].slice(page * PER, page * PER + PER);
+      const idx = HL[set] ? [] : pagesIn(set)[page], one = idx.length === 1 && tall(ex.zeroshot[set][idx[0]]);
       for (let k = 0; k < PER; k++) {                      // always two slots of one size, so the frame never changes height
-        const slot = document.createElement("div"), it = items[k]; slot.className = "slot";
-        if (it) { const im = document.createElement("img"); im.src = base + it.src; im.width = it.w; im.height = it.h; im.alt = "Inputs and GeoStitch result, example " + (page * PER + k + 1); slot.appendChild(im); }
+        const slot = document.createElement("div"); slot.className = "slot";
+        if (!one && idx[k] !== undefined) slot.appendChild(picture(idx[k]));
         box.appendChild(slot);
       }
-      if (HL[set]) {                                       // the video lies over both slots
+      if (one) box.appendChild(picture(idx[0]));           // a tall picture, and a video, lie over both slots
+      if (HL[set]) {
         const it = HL[set][page];
         vid.poster = "static/images/vthumbs/" + it[0] + "_" + it[1] + ".jpg"; vid.src = "static/videos/" + it[0] + "/" + it[1] + ".mp4";
         box.appendChild(vid); if (seen && !reduced) play(vid);
-      } else ex.zeroshot[set].slice((page + 1) * PER, (page + 2) * PER).forEach((it) => { const i = new Image(); i.src = base + it.src; });
+      } else (pagesIn(set)[page + 1] || []).forEach((i) => { const im = new Image(); im.src = base + ex.zeroshot[set][i].src; });
       count.textContent = (page + 1) + " / " + pages();
     }
     $$("[data-set]", v).forEach((bt) => bt.addEventListener("click", () => {
