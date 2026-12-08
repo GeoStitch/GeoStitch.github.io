@@ -235,9 +235,10 @@
   (function tables() {
     const G = window.GEOSTITCH || {};
     const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-    function table(host, heads, metrics, rows) {           // heads (HTML) each span the metrics; a row's group, when it changes, gets a line
-      const n = metrics.length;
-      let html = '<table class="tbl"><thead><tr><th></th>' + heads.map((h) => '<th class="gl" colspan="' + n + '">' + h + "</th>").join("") + "</tr><tr><th>Method</th>";
+    function table(host, heads, metrics, rows, top) {      // heads (HTML) each span the metrics; top (HTML): one more row over them all;
+      const n = metrics.length;                             // a row's group, when it changes, gets a line
+      let html = '<table class="tbl"><thead>' + (top ? '<tr><th></th><th class="gl" colspan="' + heads.length * n + '">' + top + "</th></tr>" : "") +
+        "<tr><th></th>" + heads.map((h) => '<th class="gl" colspan="' + n + '">' + h + "</th>").join("") + "</tr><tr><th>Method</th>";
       heads.forEach(() => metrics.forEach((m, i) => { html += "<th" + (i ? "" : ' class="gl"') + ">" + esc(m) + " ↑</th>"; }));
       html += "</tr></thead><tbody>";
       let group = "";
@@ -251,7 +252,7 @@
     }
     const ti = $("#table-images"), tv = $("#table-video");
     if (G.images && ti) table(ti, G.images.datasets.map((d) => esc(d.name) + (d.zero ? ' <span class="zs">zero-shot</span>' : "")), G.images.metrics, G.images.rows);
-    if (G.video && tv) table(tv, G.video.categories.map(esc), G.video.metrics, G.video.rows);
+    if (G.video && tv) table(tv, G.video.categories.map(esc), G.video.metrics, G.video.rows, "StabStitch-D");
   })();
 
   // ---- videos: tabs; play while in view -----------------------------------------------------------------------------------

@@ -86,6 +86,7 @@ p { margin: 0; }
 }
 .pill:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--b); text-decoration: none; color: #fff; }
 .pill svg { width: 17px; height: 17px; flex: none; }
+.pill .emoji { font-size: 17px; line-height: 1; flex: none; }
 .pill.is-soon { opacity: .85; cursor: default; box-shadow: 5px 5px 0 rgba(240, 138, 36, .55); }
 .pill.is-soon:hover { transform: none; box-shadow: 5px 5px 0 rgba(240, 138, 36, .55); }
 .hero-down { position: absolute; left: 50%; bottom: 28px; z-index: 2; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .8);
@@ -292,7 +293,7 @@ table.tbl { border-collapse: collapse; width: 100%; min-width: 820px; font: 400 
 .tbl .gl { padding-left: 20px; }
 .tbl thead th { font-weight: 600; }
 .tbl thead tr:first-child th { padding-top: 10px; }
-.tbl thead tr:first-child th.gl { background: linear-gradient(var(--fg), var(--fg)) right 6px bottom / calc(100% - 26px) 1px no-repeat; }
+.tbl thead tr:not(:last-child) th.gl { background: linear-gradient(var(--fg), var(--fg)) right 6px bottom / calc(100% - 26px) 1px no-repeat; }
 .tbl thead tr:last-child th { font-weight: 400; color: var(--text); padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
 .tbl tbody tr:first-child td { padding-top: 10px; }
 .tbl tbody tr:last-child td { padding-bottom: 10px; }
